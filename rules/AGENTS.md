@@ -1,6 +1,6 @@
 # AI Research & Software Engineering — Plugin Rules
 
-This plugin equips Antigravity with 41 modular skills and 5 specialized subagents spanning scientific research, domain & methodological AI (Finance, LLMs/NLP, Chemistry, Causal Inference, RL, Uncertainty/BO, Learned Algorithms), paper reading/writing/publication/presentations/proposals, GPU training/serving & C++/Rust/Triton kernels, data engineering, formal math proofs, PaperOrchestra orchestration, algorithms & data structures, Docker, software engineering, and GitHub CI/CD.
+This plugin equips Antigravity with 44 modular skills and 5 specialized subagents spanning scientific research, domain & methodological AI (Finance, LLMs/NLP, Chemistry, Causal Inference, RL, Uncertainty/BO, Learned Algorithms), systematic surveys, LaTeX tables/TikZ, paper reading/writing/publication/artifact release/presentations/proposals, GPU training/serving & C++/Rust/Triton kernels, data engineering, formal math proofs, PaperOrchestra orchestration, algorithms & data structures, Docker, software engineering, and GitHub CI/CD.
 
 ## Universal Integrity & Engineering Guardrails
 
@@ -10,13 +10,16 @@ This plugin equips Antigravity with 41 modular skills and 5 specialized subagent
 
 ## Skill Routing Guide
 
-### Core Research, Writing, Presentations & Publication (8)
+### Core Research, Writing, Presentations & Publication (11)
 - `scientific-research` — Falsifiable hypotheses, MVE gates, fair baselines, ablations & multi-seed stats (`analyze_experiment_stats.py`)
+- `systematic-literature-review-and-surveys` — PRISMA screening, taxonomy matrices & BibTeX dedup/normalization (`dedup_and_normalize_bib.py`)
 - `paper-reading-and-reproduction` — 3-pass paper deconstruction, equation-to-code traceability & baseline Table 1 reproduction
 - `math-proofs-and-theoretical-analysis` — Formal proofs, assumption audits & numerical gradient/inequality stress tests (`verify_math_numerically.py`)
 - `writing-papers` — Top-conference section blueprints, math notation, LaTeX micro-typography & AI-slop linting (`manuscript_prose_lint.py`)
 - `research-paper-writer` — Formal IEEE (`IEEEtran`) and ACM (`acmart`) survey & experimental paper drafting workflow and formatting specs
+- `latex-tables-algorithms-and-tikz` — Publication `booktabs` tables, `algorithm2e` pseudocode & vector TikZ/PGFPlots (`csv_to_latex_table.py`)
 - `academic-publication` — Double-blind compliance, NeurIPS/ICLR/ACL checklists, clean arXiv `.tar.gz` packaging & OpenReview rebuttals (`package_arxiv_and_audit.py`)
+- `paper-code-and-artifact-release` — Camera-ready code releases, `CITATION.cff`, `reproduce.sh` & `MODEL_CARD.md` (`init_artifact_release.py`)
 - `research-presentations-and-posters` — Spotlight/oral talk decks, scannable posters & GitHub Pages project websites
 - `grant-and-research-proposals` — Persuasive Specific Aims, milestone roadmaps, risk mitigation & compute budgets
 

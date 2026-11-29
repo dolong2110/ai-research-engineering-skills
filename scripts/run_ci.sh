@@ -61,6 +61,9 @@ python3 skills/causal-inference-and-econometrics/scripts/causal_diagnostics.py -
 python3 skills/reinforcement-learning-and-decision-making/scripts/rliable_eval.py --self-test
 python3 skills/bayesian-uncertainty-and-active-learning/scripts/calibration_and_conformal.py --self-test
 python3 skills/systems-cpp-rust-triton-kernels/scripts/roofline_analyzer.py --self-test
+python3 skills/systematic-literature-review-and-surveys/scripts/dedup_and_normalize_bib.py --self-test
+python3 skills/latex-tables-algorithms-and-tikz/scripts/csv_to_latex_table.py --self-test
+python3 skills/paper-code-and-artifact-release/scripts/init_artifact_release.py --self-test
 
 echo ""
 echo "ALL LOCAL CI CHECKS PASSED."

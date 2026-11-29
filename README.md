@@ -1,6 +1,6 @@
 # AI Research & Engineering Skills (Antigravity Plugin)
 
-A complete, batteries-included **Google Antigravity** plugin bundling **41 modular skills**, **5 specialized subagents**, **27 runnable Python audit/benchmark/scaffolding CLIs**, and always-on scientific & software engineering rules.
+A complete, batteries-included **Google Antigravity** plugin bundling **44 modular skills**, **5 specialized subagents**, **30 runnable Python audit/benchmark/scaffolding CLIs**, and always-on scientific & software engineering rules.
 
 Built for interdisciplinary AI/ML/DL/LLM research across **Quantitative Finance**, **LLMs & NLP**, **AI for Chemistry**, **Algorithms & Data Structures**, **ML Systems & Serving**, **Software Engineering & GitHub CI/CD**, and automated paper drafting with **[PaperOrchestra](https://github.com/google-research/paper-orchestra)**.
 
@@ -9,7 +9,7 @@ Built for interdisciplinary AI/ML/DL/LLM research across **Quantitative Finance*
 ## Quick Install (Share with Friends)
 
 ### Option 1: Install Globally as an Antigravity Plugin (Recommended)
-Makes all 41 skills, 5 subagents, and rules available automatically across **every** workspace:
+Makes all 44 skills, 5 subagents, and rules available automatically across **every** workspace:
 
 ```bash
 git clone https://github.com/dolong2110/ai-research-engineering-skills.git \
@@ -30,17 +30,20 @@ cp /tmp/ai-skills/rules/AGENTS.md ./AGENTS.md
 
 ---
 
-## Included Skills (41)
+## Included Skills (44)
 
-### 1. Core Research, Theory, Writing, Presentations & Publication (8)
+### 1. Core Research, Theory, Writing, Presentations & Publication (11)
 | Skill | Purpose | Included Helper CLI / Assets |
 | :--- | :--- | :--- |
 | `scientific-research` | Falsifiable hypotheses, Heilmeier/MVE gates, fair baselines, 4-axis ablations & multi-seed stats | `analyze_experiment_stats.py` (mean ± std, 95% bootstrap CI, paired $t$-test $p$-values, Cohen's $d$, Markdown + LaTeX `booktabs`) |
+| `systematic-literature-review-and-surveys` | PRISMA multi-DB screening, taxonomy matrices & BibTeX cleanup | `dedup_and_normalize_bib.py` (deduplicates arXiv vs. published venues, protects acronyms & exports Markdown survey tables) |
 | `paper-reading-and-reproduction` | 3-pass paper deconstruction, appendix hyperparameter mining & Table 1 baseline reproduction | `reproduction_matrix_template.md` |
 | `math-proofs-and-theoretical-analysis` | Formal proofs, explicit assumption audits, complexity/convergence/equivariance bounds | `verify_math_numerically.py` (central-difference gradient checker & randomized inequality counterexample hunter) |
 | `writing-papers` | Top-conference section blueprints, math notation, captions, LaTeX typography & anti-AI-slop rules | `manuscript_prose_lint.py` (flags buzzwords, unquantified claims, unreferenced `\label`s, vertical rules, math operator bugs) |
 | `research-paper-writer` | Formal IEEE (`IEEEtran`) and ACM (`acmart`) survey & experimental paper drafting workflow | `ieee_formatting_specs.md`, `acm_formatting_specs.md`, `writing_style_guide.md` |
+| `latex-tables-algorithms-and-tikz` | `booktabs` benchmark tables, `algorithm2e` pseudocode & vector TikZ/PGFPlots diagrams | `csv_to_latex_table.py` (CSV -> `booktabs` LaTeX with auto-bold best & underlined runner-up) |
 | `academic-publication` | Double-blind compliance, NeurIPS/ICLR/ACL checklists, clean arXiv packaging & OpenReview rebuttals | `package_arxiv_and_audit.py` (double-blind + PDF metadata audit & comment-stripped `arxiv_submission.tar.gz` packager) |
+| `paper-code-and-artifact-release` | Camera-ready code release, `CITATION.cff`, `reproduce.sh` & model/dataset cards | `init_artifact_release.py` (scaffolds & audits artifact reproducibility readiness) |
 | `research-presentations-and-posters` | 5-min spotlight / 15-min oral talks (Beamer/Slides), A0 posters & GitHub Pages project sites | `talk_and_poster_blueprint.md` |
 | `grant-and-research-proposals` | Specific Aims, modular research pitches, risk/mitigation tables & compute budgets | `research_proposal_template.md` |
 
@@ -106,7 +109,8 @@ Designed to pair with [`google-research/paper-orchestra`](https://github.com/goo
 
 ## Recommended Companion Plugins from the Antigravity Marketplace
 
-For live database, workspace, and browser tooling integrations alongside these 37 custom skills:
+For live database, workspace, and browser tooling integrations alongside these 44 custom skills:
+- **[Gemini DemoLab](https://github.com/google-gemini/demolab)** (`agy plugin install https://github.com/google-gemini/demolab`) — Official Google Gemini `deep-research` (parallel multi-agent research) and `gemini-frontend-design` skills.
 - **Chemistry** (`antigravity-plugins-official/plugin/chemistry`) — RDKit, ChEMBL, PubChem, QSAR, docking & co-folding.
 - **Scientific Literature** (`antigravity-plugins-official/plugin/scientific-literature`) — arXiv, bioRxiv, Europe PMC, OpenAlex, PubMed, ClinicalTrials & openFDA.
 - **Science Overview** (`antigravity-plugins-official/plugin/science-overview`) — Overview of Antigravity's official science plugins.
