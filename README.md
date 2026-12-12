@@ -1,6 +1,6 @@
 # AI Research & Engineering Skills (Antigravity Plugin)
 
-A complete, batteries-included **Google Antigravity** plugin bundling **47 modular skills**, **5 specialized subagents**, **38 runnable Python audit/benchmark/scaffolding CLIs**, and always-on scientific & software engineering rules.
+A complete, batteries-included **Google Antigravity** plugin bundling **50 modular skills**, **5 specialized subagents**, **41 runnable Python audit/benchmark/scaffolding CLIs**, and always-on scientific & software engineering rules.
 
 Built for interdisciplinary AI/ML/DL/LLM research across **Quantitative Finance**, **LLMs & NLP**, **Multimodal/Vision & Generative AI**, **Synthetic Data & Post-Training**, **AI for Chemistry**, **Algorithms & Data Structures**, **ML Systems & Serving**, **Software Engineering & GitHub CI/CD**, and automated paper drafting with **[PaperOrchestra](https://github.com/google-research/paper-orchestra)**.
 
@@ -9,7 +9,7 @@ Built for interdisciplinary AI/ML/DL/LLM research across **Quantitative Finance*
 ## Quick Install (Share with Friends)
 
 ### Option 1: Install Globally as an Antigravity Plugin (Recommended)
-Makes all 47 skills, 5 subagents, and rules available automatically across **every** workspace:
+Makes all 50 skills, 5 subagents, and rules available automatically across **every** workspace:
 
 ```bash
 git clone https://github.com/dolong2110/ai-research-engineering-skills.git \
@@ -30,7 +30,7 @@ cp /tmp/ai-skills/rules/AGENTS.md ./AGENTS.md
 
 ---
 
-## Included Skills (47)
+## Included Skills (50)
 
 ### 1. Core Research, Theory, Writing, Presentations & Publication (11)
 | Skill | Purpose | Included Helper CLI / Assets |
@@ -98,6 +98,13 @@ Designed to pair with [`google-research/paper-orchestra`](https://github.com/goo
 - `paper-peer-review-and-eval` (`run_review_cli.py` wrapper for `AgentReview` + SxS PDF eval)
 - `end-to-end-research-workflow` (`research_to_paper_workflow.py` Antigravity `run_workflow` template)
 
+### 6. Career, Resumes & Academic CVs (3)
+| Skill | Purpose | Included Helper CLI / Assets |
+| :--- | :--- | :--- |
+| `resume-tailoring-and-ats-optimization` | Zero-fabrication XYZ bullet engineering, SWE/ML/Research/Quant calibration & ATS keyword tailoring | `audit_resume_ats.py` (bullet quantification %, weak-verb/cliché scan, ATS LaTeX traps & JD keyword gap coverage) |
+| `latex-resume-and-academic-cv` | ATS-safe 1-page industry LaTeX resumes & multi-page academic/research CVs | `build_and_lint_resume_tex.py` + `industry_resume_template.tex`, `academic_cv_template.tex` (BibTeX-to-CV bolded author formatter, ATS lint & page-limit build) |
+| `cover-letters-outreach-and-career-portfolio` | Targeted cover letters, cold PI/hiring-manager emails, LinkedIn/GitHub profiles & STAR defense cards | `audit_application_materials.py` (word-budget check, cliché filter, placeholders & wrong-company copy-paste leak guard) |
+
 ---
 
 ## Included Custom Subagents (5)
@@ -112,7 +119,7 @@ Designed to pair with [`google-research/paper-orchestra`](https://github.com/goo
 
 ## Recommended Companion Plugins from the Antigravity Marketplace
 
-For live database, workspace, and browser tooling integrations alongside these 47 custom skills:
+For live database, workspace, and browser tooling integrations alongside these 50 custom skills:
 - **[Gemini DemoLab](https://github.com/google-gemini/demolab)** (`agy plugin install https://github.com/google-gemini/demolab`) — Official Google Gemini `deep-research` (parallel multi-agent research), `gemini-frontend-design`, and `nano-banana-parallax` (scroll-driven 4K 2.5D parallax storytelling sites).
 - **Chemistry** (`antigravity-plugins-official/plugin/chemistry`) — RDKit, ChEMBL, PubChem, QSAR, docking & co-folding.
 - **Scientific Literature** (`antigravity-plugins-official/plugin/scientific-literature`) — arXiv, bioRxiv, Europe PMC, OpenAlex, PubMed, ClinicalTrials & openFDA.

@@ -1,0 +1,120 @@
+% ATS-Safe 1-Page Industry Technical Resume Template
+\documentclass[letterpaper,10.5pt]{article}
+
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Margins
+\addtolength{\oddsidemargin}{-0.55in}
+\addtolength{\evensidemargin}{-0.55in}
+\addtolength{\textwidth}{1.1in}
+\addtolength{\topmargin}{-0.6in}
+\addtolength{\textheight}{1.15in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section formatting
+\titleformat{\section}{
+  \vspace{-6pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-4pt}]
+
+% Ensure machine-readable / ATS-extractable PDF text
+\pdfgentounicode=1
+
+% Custom layout helpers
+\newcommand{\resumeItem}[1]{\item\small{#1 \vspace{-2pt}}}
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \small #2 \\
+      \textit{\small #3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-6pt}
+}
+\newcommand{\resumeProjectHeading}[2]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+      \small #1 & \small #2 \\
+    \end{tabular*}\vspace{-6pt}
+}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.16in]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-4pt}}
+
+\begin{document}
+
+%----------HEADER----------
+\begin{center}
+  {\Huge \scshape YOUR\_FULL\_NAME} \\ \vspace{2pt}
+  \small City, Country $|$ \href{mailto:email@example.com}{email@example.com} $|$
+  \href{https://github.com/username}{github.com/username} $|$
+  \href{https://linkedin.com/in/username}{linkedin.com/in/username} $|$
+  \href{https://scholar.google.com}{Google Scholar}
+\end{center}
+
+%----------EDUCATION----------
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {University Name}{City, Country}
+    {M.S. / Ph.D. / B.S. in Computer Science (GPA: X.XX/4.00)}{Sep 2022 -- Jun 2026}
+    \resumeItemListStart
+      \resumeItem{\textbf{Relevant Coursework:} Machine Learning, Distributed Systems, Algorithms, Stochastic Processes.}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+%----------EXPERIENCE----------
+\section{Experience}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {ML / Software Engineer Intern}{May 2025 -- Aug 2025}
+    {Company Name}{City, Country}
+    \resumeItemListStart
+      \resumeItem{Accomplished [X] as measured by [Y\% improvement], by engineering [Z system/model] in PyTorch and C++.}
+      \resumeItem{Reduced p99 inference latency from [A ms] to [B ms] ([C\%] speedup) by implementing [quantization/batching/caching].}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+%----------SELECTED PUBLICATIONS----------
+\section{Selected Publications}
+\resumeItemListStart
+  \resumeItem{\textbf{Your Name}, Co-Author A, Co-Author B. ``Paper Title.'' \textit{NeurIPS / ICLR / ICML / CVPR}, 2026. [\href{https://arxiv.org}{arXiv}] [\href{https://github.com}{Code}]}
+\resumeItemListEnd
+
+%----------PROJECTS----------
+\section{Projects}
+\resumeSubHeadingListStart
+  \resumeProjectHeading
+    {\textbf{Project Name} $|$ \emph{Python, PyTorch, C++, Docker}}{\href{https://github.com/username/project}{github.com/username/project}}
+    \resumeItemListStart
+      \resumeItem{Built [system/benchmark] achieving [measured metric] across [scale/dataset], verified with automated CI tests.}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+%----------TECHNICAL SKILLS----------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0in, label={}]
+  \small{\item{
+    \textbf{Languages:} Python, C++20, Rust, SQL, Bash \\
+    \textbf{ML \& Research:} PyTorch, JAX, HuggingFace, vLLM, Triton, RDKit, NumPy/SciPy \\
+    \textbf{Systems \& Tooling:} Docker, Linux, Git, GitHub Actions, PostgreSQL, DuckDB, Slurm
+  }}
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,75 @@
+% Multi-Page Academic & Research Scientist CV Template
+\documentclass[letterpaper,10.5pt]{article}
+
+\usepackage[margin=0.75in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\small \thepage}
+
+\titleformat{\section}{\large\bfseries\scshape}{}{0em}{}[\titlerule\vspace{2pt}]
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE \bfseries YOUR\_FULL\_NAME} \\[4pt]
+  Department / Lab Name, Institution Name \\
+  \href{mailto:email@institution.edu}{email@institution.edu} $\cdot$
+  \href{https://example.edu/~user}{Homepage} $\cdot$
+  \href{https://scholar.google.com}{Google Scholar} $\cdot$
+  \href{https://github.com/username}{GitHub}
+\end{center}
+
+\section{Research Interests}
+Machine Learning, Large Language Models, Quantitative Finance / AI for Science, Learning-Augmented Algorithms, and Reproducible ML Systems.
+
+\section{Education}
+\textbf{University Name}, City, Country \hfill \textit{Sep 2022 -- Present} \\
+Ph.D. / M.S. in Computer Science \quad (Advisor: Prof. Advisor Name) \\
+Thesis / Focus: \textit{Working Dissertation Title}
+
+\section{Publications}
+\textit{(* denotes equal contribution; author name in \textbf{bold}.)}
+% AUTO_PUBLICATIONS_START
+\begin{enumerate}[leftmargin=0.25in, itemsep=3pt]
+  \item \textbf{Your Name}*, Co-Author A*, Senior Author. ``Title of Peer-Reviewed Paper.'' In \textit{Proceedings of NeurIPS / ICLR / ICML}, 2026. [\href{https://arxiv.org}{arXiv}] [\href{https://github.com}{Code}]
+\end{enumerate}
+% AUTO_PUBLICATIONS_END
+
+\section{Research \& Industry Experience}
+\textbf{Research Intern}, Lab / Company Name \hfill \textit{May 2025 -- Aug 2025} \\
+Host: Researcher Name
+\begin{itemize}[leftmargin=0.2in, itemsep=2pt]
+  \item Developed [method/algorithm] achieving [quantified improvement] on [benchmark], resulting in submission to [Venue].
+\end{itemize}
+
+\section{Honors, Fellowships \& Grants}
+\begin{itemize}[leftmargin=0.2in, itemsep=2pt]
+  \item Fellowship / Best Paper Award / Scholarship Name \hfill \textit{2025}
+\end{itemize}
+
+\section{Invited Talks \& Presentations}
+\begin{itemize}[leftmargin=0.2in, itemsep=2pt]
+  \item ``Talk Title,'' Venue / University Seminar \hfill \textit{Nov 2025}
+\end{itemize}
+
+\section{Academic Service \& Teaching}
+\begin{itemize}[leftmargin=0.2in, itemsep=2pt]
+  \item \textbf{Reviewer:} NeurIPS (2025, 2026), ICLR (2026), ICML (2026).
+  \item \textbf{Teaching Assistant:} CS XXX Machine Learning, University Name (Fall 2024).
+\end{itemize}
+
+\section{Technical Skills}
+\textbf{Languages:} Python, C++, Rust, SQL, LaTeX \quad
+\textbf{Frameworks:} PyTorch, JAX, vLLM, Triton, Slurm, Docker
+
+\end{document}

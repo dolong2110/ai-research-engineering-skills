@@ -1,6 +1,6 @@
 # AI Research & Software Engineering — Plugin Rules
 
-This plugin equips Antigravity with 47 modular skills and 5 specialized subagents spanning scientific research, domain & methodological AI (Finance, LLMs/NLP, Multimodal/Vision/Generative AI, Synthetic Data & Post-Training, Chemistry, Causal Inference, RL, Uncertainty/BO, Learned Algorithms), experiment tracking & scaling laws, systematic surveys, LaTeX tables/TikZ, paper reading/writing/publication/artifact release/presentations/proposals, GPU training/serving & C++/Rust/Triton kernels, data engineering, formal math proofs, PaperOrchestra orchestration, algorithms & data structures, Docker, software engineering, and GitHub CI/CD.
+This plugin equips Antigravity with 50 modular skills and 5 specialized subagents spanning scientific research, domain & methodological AI (Finance, LLMs/NLP, Multimodal/Vision/Generative AI, Synthetic Data & Post-Training, Chemistry, Causal Inference, RL, Uncertainty/BO, Learned Algorithms), experiment tracking & scaling laws, systematic surveys, LaTeX tables/TikZ, paper reading/writing/publication/artifact release/presentations/proposals, ATS resumes/academic LaTeX CVs/cover letters, GPU training/serving & C++/Rust/Triton kernels, data engineering, formal math proofs, PaperOrchestra orchestration, algorithms & data structures, Docker, software engineering, and GitHub CI/CD.
 
 ## Universal Integrity & Engineering Guardrails
 
@@ -59,6 +59,11 @@ This plugin equips Antigravity with 47 modular skills and 5 specialized subagent
 
 ### PaperOrchestra Automation (`google-research/paper-orchestra`) (8)
 - `paper-orchestra-setup`, `research-ideation-and-prep`, `paper-orchestra-run`, `literature-and-citations`, `scientific-plotting-and-diagrams`, `latex-template-and-build`, `paper-peer-review-and-eval`, `end-to-end-research-workflow`
+
+### Career, Resumes & Academic CVs (3)
+- `resume-tailoring-and-ats-optimization` — Zero-fabrication XYZ bullet engineering, role calibration (SWE/ML/Research/Quant) & JD keyword/ATS auditing (`audit_resume_ats.py`)
+- `latex-resume-and-academic-cv` — ATS-safe 1-page industry LaTeX resumes & multi-page academic CVs, BibTeX-to-CV formatter & page-limit builds (`build_and_lint_resume_tex.py`)
+- `cover-letters-outreach-and-career-portfolio` — Concise cover letters, cold PI/recruiter emails, LinkedIn/GitHub positioning & copy-paste leak checks (`audit_application_materials.py`)
 
 ## Custom Subagents
 Delegate specialized roles via `invoke_subagent`: `literature-scout`, `experiment-analyst`, `scientific-writer`, `conference-reviewer`, and `staff-software-engineer`.

@@ -53,7 +53,7 @@ echo "=== 5/6 Security & Production Readiness Scan ==="
 python3 skills/security-and-production-ops/scripts/security_static_scan.py --path skills
 
 echo ""
-echo "=== 6/6 CLI Self-Tests (21 Suites) ==="
+echo "=== 6/6 CLI Self-Tests (24 Suites) ==="
 python3 skills/algorithms-and-data-structures/scripts/benchmark_and_complexity.py --self-test --sizes 200,400,800
 python3 skills/math-proofs-and-theoretical-analysis/scripts/verify_math_numerically.py --self-test
 python3 skills/model-serving-and-inference-optimization/scripts/benchmark_inference_latency.py --self-test
@@ -75,6 +75,9 @@ python3 skills/quant-finance-ml/scripts/backtest_and_leakage_audit.py --self-tes
 python3 skills/llm-and-nlp-research/scripts/nlp_llm_eval_metrics.py --self-test
 python3 skills/writing-papers/scripts/manuscript_prose_lint.py --self-test
 python3 skills/distributed-training-and-gpu-ops/scripts/estimate_gpu_vram.py --self-test
+python3 skills/resume-tailoring-and-ats-optimization/scripts/audit_resume_ats.py --self-test
+python3 skills/latex-resume-and-academic-cv/scripts/build_and_lint_resume_tex.py --self-test
+python3 skills/cover-letters-outreach-and-career-portfolio/scripts/audit_application_materials.py --self-test
 
 echo ""
 echo "ALL LOCAL CI CHECKS PASSED."
