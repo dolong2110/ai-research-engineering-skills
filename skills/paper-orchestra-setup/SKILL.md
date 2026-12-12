@@ -45,7 +45,7 @@ cp -n skills/paper-orchestra-setup/resources/env.example .env
 Key resolution rules in `utils/gemini_utils.py` and `utils/scholar_utils.py`:
 - **Gemini via Vertex AI** (`VERTEX_AI_PROJECT` + `VERTEX_AI_LOCATION`): Takes precedence over `GEMINI_API_KEY` when both are non-empty. Requires Application Default Credentials (`gcloud auth application-default login`).
 - **Gemini Developer API** (`GEMINI_API_KEY`): Used when Vertex AI variables are unset/empty.
-- **Semantic Scholar** (`SEMANTIC_SCHOLAR_API_KEY`): Optional; `s2_title_search` works unauthenticated at lower rate limits, but setting an API key prevents 429 throttling during parallel `HybridLiteratureAgent` and `citation_f1.py` runs.
+- **Semantic Scholar** (`SEMANTIC_SCHOLAR_API_KEY`): Optional; `s2_title_search` works unauthenticated at lower rate limits, but setting an API key prevents 429 throttling during parallel `HybridLiteratureAgent` and `citation_f1.py` runs. *(Note: Pull upstream `paper-orchestra` ≥ `4e3c0c0` to include PR #75, which ensures `SEMANTIC_SCHOLAR_API_KEY` is never printed to stdout.)*
 - **OpenAI** (`OPENAI_API_KEY`): Only needed if passing `gpt-*`, `o1*`, or `o3*` to `--writer_model_name` / `--reflection_model_name`.
 
 ## 4. LaTeX Toolchain (`pdflatex` + `bibtex`)

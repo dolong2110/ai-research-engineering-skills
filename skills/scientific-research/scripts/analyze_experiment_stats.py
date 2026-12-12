@@ -14,6 +14,7 @@ import csv
 import math
 import random
 import sys
+import tempfile
 from collections import defaultdict
 from pathlib import Path
 
@@ -134,17 +135,35 @@ def parse_metrics_arg(spec: str) -> list[tuple[str, str]]:
     return out
 
 
+def run_self_test() -> int:
+    diffs = [2.0, 2.2, 1.8, 2.1, 1.9]
+    p = paired_ttest_pvalue(diffs)
+    d = cohens_d_paired(diffs)
+    lo, hi = bootstrap_ci95(diffs)
+    assert 0.0 < p < 0.001, f"Expected p < 0.001, got {p}"
+    assert d > 5.0, f"Expected large Cohen's d, got {d}"
+    assert lo < mean(diffs) < hi
+    print(f"[OK] analyze_experiment_stats.py self-test passed (paired t-test p={p:.2e}, Cohen's d={d:.2f}).")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Analyze multi-seed experimental results.")
-    parser.add_argument("--input", required=True, help="CSV file with columns: method, seed, <metric1>, ...")
+    parser.add_argument("--input", default=None, help="CSV file with columns: method, seed, <metric1>, ...")
     parser.add_argument("--baseline", default=None, help="Baseline method name for paired significance tests.")
     parser.add_argument(
         "--metrics",
-        required=True,
+        default=None,
         help="Comma-separated metric specs, e.g. 'Acc:max,F1:max,Loss:min'.",
     )
     parser.add_argument("--precision", type=int, default=2, help="Decimal places in formatted tables.")
+    parser.add_argument("--self-test", action="store_true", help="Run built-in statistical sanity tests.")
     args = parser.parse_args()
+
+    if args.self_test:
+        return run_self_test()
+    if not args.input or not args.metrics:
+        parser.error("--input and --metrics are required unless --self-test is set.")
 
     csv_path = Path(args.input).resolve()
     if not csv_path.exists():

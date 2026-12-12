@@ -19,7 +19,7 @@ PaperOrchestra supports two figure workflows:
 When writing custom Matplotlib/Seaborn scripts or delegating diagram creation:
 - **Accessibility**: Never rely on color alone (especially red vs. green) to distinguish series—pair colorblind-safe palettes (Okabe-Ito / Viridis / Tableau Colorblind) with distinct markers (`o`, `s`, `^`, `D`) and line styles (`-`, `--`, `-.`).
 - **Typography**: Match figure axis/tick/legend font sizes to 9–10pt conference body text when scaled to column width (`\linewidth` ~3.25 in) or full width (`\textwidth` ~6.875 in). Avoid embedding a top title inside the image itself—the LaTeX `\caption{...}` carries the title.
-- **High-DPI / Vector Export**: Prefer vector `.pdf` (with `plt.rcParams["pdf.fonttype"] = 42` so TrueType fonts embed cleanly) or `dpi=300` `.png` with `bbox_inches="tight"`.
+- **High-DPI / Vector Export**: Prefer vector `.pdf` (with `plt.rcParams["pdf.fonttype"] = 42` so TrueType fonts embed cleanly) or `dpi=300` `.png` with `bbox_inches="tight"`. *(Upstream `paper-orchestra` ≥ `290527d` automatically detects real image MIME types from extensions via `utils/common_utils.py:get_image_mime_type` so both `.png` and `.jpg` figures work seamlessly across Gemini and OpenAI critics.)*
 - **LaTeX Path Rule**: Every `\includegraphics` in PaperOrchestra templates MUST use `figures/<filename>` (never bare `<filename>`), and `\centering` rather than `\begin{center}...\end{center}`.
 
 ## Synchronizing `figures/info.json`

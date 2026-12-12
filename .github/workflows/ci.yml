@@ -58,9 +58,5 @@ jobs:
           print(f"Validated {len(skills)} skills and {len(agents)} subagents.")
           PY
 
-      - name: Static code, security & workflow lint
-        run: |
-          python skills/python-ml-engineering/scripts/ml_code_check.py --path skills
-          python skills/security-and-production-ops/scripts/security_static_scan.py --path skills
-          python skills/github-actions-cicd/scripts/lint_workflows.py --repo .
-          python skills/algorithms-and-data-structures/scripts/benchmark_and_complexity.py --self-test --sizes 200,400,800
+      - name: Static code, security, workflow lint & self-tests
+        run: ./scripts/run_ci.sh

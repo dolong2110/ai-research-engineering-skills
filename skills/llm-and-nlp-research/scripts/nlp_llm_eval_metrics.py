@@ -113,9 +113,21 @@ def cmd_pairwise(args: argparse.Namespace) -> int:
     return 0
 
 
+def run_self_test() -> int:
+    # Unbiased pass@1 for c=4 out of n=16 must equal 4/16 = 0.25 exactly
+    assert abs(unbiased_pass_at_k(16, 4, 1) - 0.25) < 1e-12
+    assert unbiased_pass_at_k(16, 16, 5) == 1.0
+    assert unbiased_pass_at_k(16, 0, 5) == 0.0
+    kap = cohens_kappa(["A", "A", "B", "B"], ["A", "A", "B", "B"])
+    assert abs(kap - 1.0) < 1e-12
+    print("[OK] nlp_llm_eval_metrics.py self-test passed (unbiased pass@k + Cohen's kappa).")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="LLM & NLP evaluation metrics (pass@k, debiased judge, kappa).")
-    sub = parser.add_subparsers(dest="cmd", required=True)
+    parser.add_argument("--self-test", action="store_true", help="Run built-in verification tests.")
+    sub = parser.add_subparsers(dest="cmd")
 
     p_pk = sub.add_parser("pass-at-k", help="Compute unbiased pass@k from JSONL {id, n, c}.")
     p_pk.add_argument("--input", required=True)
@@ -127,6 +139,11 @@ def main() -> int:
     p_pw.set_defaults(func=cmd_pairwise)
 
     args = parser.parse_args()
+    if args.self_test:
+        return run_self_test()
+    if not hasattr(args, "func"):
+        parser.print_help()
+        return 1
     return args.func(args)
 
 

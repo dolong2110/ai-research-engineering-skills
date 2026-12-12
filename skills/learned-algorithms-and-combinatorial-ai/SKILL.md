@@ -28,7 +28,7 @@ When augmenting online/streaming/classic algorithms (caching/paging, ski-rental,
 ## 2. Learned Data Structures (Indexes, Filters, Sketches & ANN)
 
 When replacing or hybridizing B-trees, hash tables, Bloom filters, Count-Min sketches, or k-NN indexes with neural/learned models:
-- **Account for Total Memory Footprint**: Include **model weights + auxiliary backup filter + overflow buffers** in the exact byte budget when comparing against standard C++/Rust B-tree,Xor/Cuckoo/Bloom filter, or HNSW baselines!
+- **Account for Total Memory Footprint**: Include **model weights + auxiliary backup filter + overflow buffers** in the exact byte budget when comparing against standard C++/Rust B-tree, Xor/Cuckoo/Bloom filter, or HNSW baselines!
 - **Benchmark Build + Dynamic Update Cost**: Report lookup latency (`ns/op`), throughput, **insertion/deletion amortization**, cache-miss behavior, and distribution-shift degradation (when query or key distribution drifts after training).
 
 ## 3. Neural Combinatorial Optimization & LLM Algorithm Discovery
@@ -42,3 +42,21 @@ When applying GNNs, RL, Diffusion, or LLMs (FunSearch / AlphaEvolve / MCTS-over-
    - Train on small instances (e.g., $N=50..100$) and test zero-shot generalization on **10×–100× larger instances** ($N=500, 1{,}000, 10{,}000$) and non-uniform clustered distributions where learned heuristics either shine or collapse.
 3. **Verifiable Evaluators (Zero Reward Hacking)**:
    - In LLM-guided heuristic search, run generated candidate functions inside an isolated, deterministic evaluator that verifies **hard feasibility constraints** independently of the objective score (and fuzz-test with `algorithms-and-data-structures/scripts/benchmark_and_complexity.py`).
+
+## 4. Consistency, Learned Bloom & CO Optimality Gap CLI
+
+Run [consistency_robustness_eval.py](./scripts/consistency_robustness_eval.py) to verify empirical consistency/robustness curves, total learned Bloom filter byte budgets, or Combinatorial Optimization optimality gaps:
+
+```bash
+# Audit learning-augmented consistency/robustness CSV (eta,algo_cost,opt_cost,classic_cost)
+python3 skills/learned-algorithms-and-combinatorial-ai/scripts/consistency_robustness_eval.py predictions \
+  --input runs/predictions_curve.csv
+
+# Verify total Learned Bloom Filter memory (model + backup bytes) vs. classical Bloom filter
+python3 skills/learned-algorithms-and-combinatorial-ai/scripts/consistency_robustness_eval.py bloom \
+  --n-keys 1000000 --target-fpr 0.01 --model-bytes 200000 --fn-rate 0.10 --model-fpr 0.004
+
+# Compute Optimality Gap (%) & feasibility rate against Best Known Solutions (BKS)
+python3 skills/learned-algorithms-and-combinatorial-ai/scripts/consistency_robustness_eval.py co-gap \
+  --input runs/tsp_results.csv --sense min
+```

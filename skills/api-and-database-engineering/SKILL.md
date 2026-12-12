@@ -38,3 +38,15 @@ description: >-
      1. *Expand*: Add nullable column / new index concurrently (`CREATE INDEX CONCURRENTLY`).
      2. *Dual-Write & Backfill*: Deploy code writing both old + new columns; backfill historical rows in small batched chunks.
      3. *Switch Reads & Contract*: Cut reads over, verify zero old reads, then drop legacy column in a later deploy.
+
+## 3. SQL Migration & OpenAPI Contract Audit CLI
+
+Run [audit_sql_and_openapi.py](./scripts/audit_sql_and_openapi.py) before applying migrations or shipping new REST endpoints:
+
+```bash
+# Lint SQL migrations/queries for locking DDL, missing WHERE, SELECT *, and OFFSET smells
+python3 skills/api-and-database-engineering/scripts/audit_sql_and_openapi.py sql --input migrations/004_add_index.sql
+
+# Audit OpenAPI JSON for pagination, error envelopes, and POST Idempotency-Key headers
+python3 skills/api-and-database-engineering/scripts/audit_sql_and_openapi.py openapi --input api/openapi.json
+```

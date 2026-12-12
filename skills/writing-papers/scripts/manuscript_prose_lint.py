@@ -4,6 +4,7 @@
 import argparse
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 BANNED_BUZZWORDS = [
@@ -35,16 +36,7 @@ def strip_tex_comments(text: str) -> list[str]:
     return [re.sub(r"(?<!\\)%.*$", "", line) for line in text.splitlines()]
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description="Lint academic .tex / .md prose and LaTeX style.")
-    parser.add_argument("--file", required=True, help="Path to .tex or .md manuscript.")
-    args = parser.parse_args()
-
-    path = Path(args.file).resolve()
-    if not path.exists():
-        print(f"[FAIL] File not found: {path}")
-        return 1
-
+def lint_manuscript(path: Path) -> list[str]:
     raw = path.read_text(encoding="utf-8", errors="ignore")
     is_tex = path.suffix.lower() == ".tex"
     lines = strip_tex_comments(raw) if is_tex else raw.splitlines()
@@ -109,6 +101,41 @@ def main() -> int:
             warnings.append(
                 f"[TYPOGRAPHY] Breakable space before `\\cite`/`\\ref` on {len(space_cite_lines)} line(s) (e.g. L{space_cite_lines[:5]}) — use `~\\cite{{...}}` or `\\cref{{...}}`."
             )
+    return warnings
+
+
+def run_self_test() -> int:
+    with tempfile.TemporaryDirectory() as tmp:
+        tex = Path(tmp) / "draft.tex"
+        tex.write_text(
+            "\\begin{abstract}We delve into a groundbreaking method \\cite{foo}.\\end{abstract}\n"
+            "Our method significantly improves accuracy with $softmax(x)$.\n"
+            "\\begin{tabular}{|l|c|}\\hline A & 1 \\\\ \\end{tabular}\\label{tab:unused}\n",
+            encoding="utf-8",
+        )
+        warns = lint_manuscript(tex)
+        assert len(warns) >= 7, f"Expected >= 7 warnings on synthetic buggy .tex, got {warns}"
+    print(f"[OK] manuscript_prose_lint.py self-test passed (caught {len(warns)} style/rigor/LaTeX hazards).")
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Lint academic .tex / .md prose and LaTeX style.")
+    parser.add_argument("--file", default=None, help="Path to .tex or .md manuscript.")
+    parser.add_argument("--self-test", action="store_true", help="Run built-in prose/LaTeX linter self-tests.")
+    args = parser.parse_args()
+
+    if args.self_test:
+        return run_self_test()
+    if not args.file:
+        parser.error("--file is required unless --self-test is set.")
+
+    path = Path(args.file).resolve()
+    if not path.exists():
+        print(f"[FAIL] File not found: {path}")
+        return 1
+
+    warnings = lint_manuscript(path)
 
     print(f"=== Manuscript Prose & Style Lint: {path.name} ===")
     if not warnings:

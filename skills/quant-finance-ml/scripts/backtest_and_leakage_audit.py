@@ -91,13 +91,32 @@ def max_drawdown(period_rets: list[float]) -> float:
     return mdd
 
 
+def run_self_test() -> int:
+    xs = [1.0, 2.0, 3.0, 4.0, 5.0]
+    ys = [0.01, 0.02, 0.03, 0.04, 0.05]
+    assert abs(pearson(xs, ys) - 1.0) < 1e-9
+    assert abs(spearman(xs, ys) - 1.0) < 1e-9
+    mdd = max_drawdown([0.10, -0.20, 0.05])
+    assert abs(mdd - 0.20) < 1e-9
+    psr = probabilistic_sharpe_ratio([0.005, 0.006, 0.004, 0.005, 0.007, 0.003] * 10, 0.0)
+    assert psr > 0.99
+    print(f"[OK] backtest_and_leakage_audit.py self-test passed (IC/RankIC=1.00, MDD={mdd:.2f}, PSR={psr:.3f}).")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Compute Financial ML IC, Rank IC, Turnover, and Net Sharpe.")
-    parser.add_argument("--input", required=True, help="CSV with timestamp,asset,signal,realized_return")
+    parser.add_argument("--input", default=None, help="CSV with timestamp,asset,signal,realized_return")
     parser.add_argument("--cost-bps", type=float, default=10.0, help="One-way transaction cost in basis points (default: 10).")
     parser.add_argument("--quantile", type=float, default=0.2, help="Top/bottom fraction for long-short portfolio (default: 0.2).")
     parser.add_argument("--periods-per-year", type=int, default=252, help="Annualization factor (252 daily, 52 weekly, 12 monthly).")
+    parser.add_argument("--self-test", action="store_true", help="Run built-in Quant Finance metric self-tests.")
     args = parser.parse_args()
+
+    if args.self_test:
+        return run_self_test()
+    if not args.input:
+        parser.error("--input is required unless --self-test is set.")
 
     path = Path(args.input).resolve()
     if not path.exists():

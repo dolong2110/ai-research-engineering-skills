@@ -41,3 +41,11 @@ python3 -m compileall -q methods utils autoraters
 ## 3. Bug-Fix Rule
 
 Whenever fixing a bug, **write a failing reproduction test first** (or alongside the fix) that fails without the patch and passes with it.
+
+## 4. Reusable 4-Invariant ML Sanity Harness
+
+Import `check_finite_and_shape`, `check_gradient_flow`, `check_batch_independence`, and `check_single_batch_overfit` from [ml_sanity_checks.py](./scripts/ml_sanity_checks.py) or run its built-in verification:
+
+```bash
+python3 skills/testing-and-verification/scripts/ml_sanity_checks.py --self-test
+```

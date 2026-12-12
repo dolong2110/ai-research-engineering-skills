@@ -1,15 +1,15 @@
 # AI Research & Engineering Skills (Antigravity Plugin)
 
-A complete, batteries-included **Google Antigravity** plugin bundling **44 modular skills**, **5 specialized subagents**, **30 runnable Python audit/benchmark/scaffolding CLIs**, and always-on scientific & software engineering rules.
+A complete, batteries-included **Google Antigravity** plugin bundling **47 modular skills**, **5 specialized subagents**, **38 runnable Python audit/benchmark/scaffolding CLIs**, and always-on scientific & software engineering rules.
 
-Built for interdisciplinary AI/ML/DL/LLM research across **Quantitative Finance**, **LLMs & NLP**, **AI for Chemistry**, **Algorithms & Data Structures**, **ML Systems & Serving**, **Software Engineering & GitHub CI/CD**, and automated paper drafting with **[PaperOrchestra](https://github.com/google-research/paper-orchestra)**.
+Built for interdisciplinary AI/ML/DL/LLM research across **Quantitative Finance**, **LLMs & NLP**, **Multimodal/Vision & Generative AI**, **Synthetic Data & Post-Training**, **AI for Chemistry**, **Algorithms & Data Structures**, **ML Systems & Serving**, **Software Engineering & GitHub CI/CD**, and automated paper drafting with **[PaperOrchestra](https://github.com/google-research/paper-orchestra)**.
 
 ---
 
 ## Quick Install (Share with Friends)
 
 ### Option 1: Install Globally as an Antigravity Plugin (Recommended)
-Makes all 44 skills, 5 subagents, and rules available automatically across **every** workspace:
+Makes all 47 skills, 5 subagents, and rules available automatically across **every** workspace:
 
 ```bash
 git clone https://github.com/dolong2110/ai-research-engineering-skills.git \
@@ -30,7 +30,7 @@ cp /tmp/ai-skills/rules/AGENTS.md ./AGENTS.md
 
 ---
 
-## Included Skills (44)
+## Included Skills (47)
 
 ### 1. Core Research, Theory, Writing, Presentations & Publication (11)
 | Skill | Purpose | Included Helper CLI / Assets |
@@ -47,21 +47,24 @@ cp /tmp/ai-skills/rules/AGENTS.md ./AGENTS.md
 | `research-presentations-and-posters` | 5-min spotlight / 15-min oral talks (Beamer/Slides), A0 posters & GitHub Pages project sites | `talk_and_poster_blueprint.md` |
 | `grant-and-research-proposals` | Specific Aims, modular research pitches, risk/mitigation tables & compute budgets | `research_proposal_template.md` |
 
-### 2. Domain & Advanced AI Research (7)
+### 2. Domain & Advanced AI Research (8)
 | Skill | Purpose | Included Helper CLI |
 | :--- | :--- | :--- |
 | `quant-finance-ml` | Purged/embargoed walk-forward CV, point-in-time timestamps, survivorship & LLM cutoff guards | `backtest_and_leakage_audit.py` (IC, Rank IC, ICIR, Gross/Net Sharpe, Sortino, MDD, Turnover, Break-Even bps, PSR) |
 | `llm-and-nlp-research` | SFT/DPO/GRPO, LoRA/QLoRA, RAG, matched token budgets, prompt variance & contamination checks | `nlp_llm_eval_metrics.py` (unbiased `pass@k`, position-debiased pairwise LLM-judge, verbosity bias & Cohen's $\kappa$) |
+| `multimodal-vision-and-generative-ai` | VLM blind-ablation grounding/hallucination audits, CFG/NFE Pareto frontiers & token-budget parity | `multimodal_eval_audit.py` (POPE/CHAIR hallucination + yes-bias + visual gain + non-dominated Pareto extraction) |
 | `ai-for-chemistry` | SMILES/SELFIES/RDKit hygiene, Murcko scaffold/cluster splits, $E(3)$/$SE(3)$ symmetries & PMO | `chem_dataset_audit.py` (invalid SMILES, salt stripping, canonical cross-split leakage & scaffold overlap) |
-| `learned-algorithms-and-combinatorial-ai` | Algorithms with predictions (consistency/robustness/smoothness), learned indexes/filters & neural/LLM CO | — |
+| `learned-algorithms-and-combinatorial-ai` | Algorithms with predictions (consistency/robustness/smoothness), learned indexes/filters & neural/LLM CO | `consistency_robustness_eval.py` (consistency/robustness curves, Learned Bloom total-byte budget & CO Optimality Gap %) |
 | `causal-inference-and-econometrics` | Causal DAGs, DiD/staggered DiD, 2SLS IV, RDD, DML cross-fitting & HAC/clustered SEs | `causal_diagnostics.py` (covariate balance SMD, 2×2 DiD ATE & Newey–West HAC mean tests) |
 | `reinforcement-learning-and-decision-making` | PPO/GRPO/SAC/Offline RL, truncation vs. termination, reward-hacking audits & rliable evaluation | `rliable_eval.py` (IQM, stratified bootstrap 95% CIs & Probability of Improvement) |
 | `bayesian-uncertainty-and-active-learning` | Probability calibration, Split/Adaptive Conformal Prediction & GP/BoTorch active learning | `calibration_and_conformal.py` (ECE, MCE, Brier, NLL & distribution-free conformal coverage) |
 
-### 3. ML Infrastructure, Data, Serving, Evals & Interactive Demos (5)
+### 3. ML Infrastructure, Data, Serving, Evals & Interactive Demos (7)
 | Skill | Purpose | Included Helper CLI |
 | :--- | :--- | :--- |
 | `distributed-training-and-gpu-ops` | PyTorch DDP/FSDP/ZeRO, bf16/fp8, activation checkpointing, DataLoader & Slurm preemption safety | `estimate_gpu_vram.py` (per-GPU weights/grads/optimizer/activations VRAM & GPU tier estimator) |
+| `experiment-tracking-and-hyperparameter-sweeps` | Reproducible run registries, fair HPO trial budgets, multi-seed checks & power-law scaling laws | `audit_sweep_and_scaling.py` (HPO budget imbalance detector, crash/seed audit & log-log scaling-law fitter) |
+| `synthetic-data-and-posttraining-curation` | Synthetic SFT, DPO/SimPO preference & GRPO/RLVR dataset deduplication, decontamination & hygiene | `audit_synthetic_dataset.py` (exact/n-gram dedup, eval contamination screen, DPO length-bias & repetition-loop audit) |
 | `data-engineering-and-eda` | Parquet/DuckDB/Polars out-of-core pipelines, corpus dedup & Dataset Cards | `audit_tabular_or_jsonl.py` (schema, nulls, quantiles, exact duplicates & cross-split overlap profiler) |
 | `model-serving-and-inference-optimization` | vLLM/SGLang/ONNX/TensorRT, KV-cache sizing, FP8/AWQ/INT4 quantization & load testing | `benchmark_inference_latency.py` (TTFT, TPOT, E2E p50/p95/p99, tok/s & SLA gate) |
 | `prompt-and-agent-eval-engineering` | Golden test sets, tool-call trajectory grading, failure taxonomies & merge regression gates | `compare_eval_runs.py` (baseline vs. candidate slice diffs, regressed IDs & exact McNemar's test) |
@@ -73,12 +76,12 @@ cp /tmp/ai-skills/rules/AGENTS.md ./AGENTS.md
 | `algorithms-and-data-structures` | Big-O sizing, paradigm selection matrix, exchange/invariant proofs & oracle fuzzing | `benchmark_and_complexity.py` (differential brute-force oracle fuzzing + empirical Big-O & peak memory fitter) |
 | `systems-cpp-rust-triton-kernels` | Low-latency C++20/Rust (SoA, SIMD, lock-free, PyBind11/PyO3) & Triton/CUDA GPU kernels | `roofline_analyzer.py` (arithmetic intensity, ridge point, memory-vs-compute diagnosis & utilization) |
 | `system-design-and-architecture` | Capacity sizing, deep modules, Ports & Adapters, idempotency, retries, backpressure & ADRs | `adr_and_rfc_template.md` |
-| `api-and-database-engineering` | REST/gRPC contracts, cursor pagination, composite SQL indexes, `EXPLAIN ANALYZE` & zero-downtime migrations | — |
+| `api-and-database-engineering` | REST/gRPC contracts, cursor pagination, composite SQL indexes, `EXPLAIN ANALYZE` & zero-downtime migrations | `audit_sql_and_openapi.py` (SQL locking/downtime migration linter & OpenAPI pagination/idempotency auditor) |
 | `performance-and-concurrency` | Amdahl's Law profiling, `asyncio` vs. threads vs. processes vs. vectorization & lock safety | `profile_hotspot.py` (`cProfile` + `tracemalloc` top CPU/heap hotspot summary) |
 | `security-and-production-ops` | OWASP hardening, subprocess/SQL/SSRF/deserialization safety & production observability | `security_static_scan.py` (AST security scanner for Python) |
 | `containers-docker-and-packaging` | Multi-stage PyTorch/CUDA/RDKit/TeX Dockerfiles, non-root hardening & `uv`/`pyproject.toml` packaging | `lint_dockerfile.py` (unpinned base tags, root user, cache hygiene, secret-in-`ENV` & `.dockerignore` linter) |
 | `python-ml-engineering` | Typed configs, tensor shape contracts, deterministic seeding, `eval()`/`no_grad` hygiene | `ml_code_check.py` (AST ML/Python footgun checker) |
-| `testing-and-verification` | Offline API mocks & 4-check ML sanity suite (shapes, gradients, batch independence, 1-batch overfit) | — |
+| `testing-and-verification` | Offline API mocks & 4-check ML sanity suite (shapes, gradients, batch independence, 1-batch overfit) | `ml_sanity_checks.py` (reusable 4-invariant ML pre-flight sanity verifier) |
 | `systematic-debugging` | Root-cause loop + playbooks for LLM JSON truncation, ThreadPool hangs & training `NaN`s | — |
 | `git-and-code-review` | Conventional commits, severity-ranked reviews & pre-commit safety gate | `pre_commit_hygiene.py` (secrets, `>5 MB` checkpoints, conflict markers & syntax checks) |
 | `github-repo-and-collaboration` | GitHub repo setup, PR/issue forms, Dependabot, CODEOWNERS, `SECURITY.md`, branch protection & `gh` workflows | `init_github_repo.py` (`init` scaffolder for Python/Node/Plugin/LaTeX + `audit` readiness scorer) |
@@ -109,8 +112,8 @@ Designed to pair with [`google-research/paper-orchestra`](https://github.com/goo
 
 ## Recommended Companion Plugins from the Antigravity Marketplace
 
-For live database, workspace, and browser tooling integrations alongside these 44 custom skills:
-- **[Gemini DemoLab](https://github.com/google-gemini/demolab)** (`agy plugin install https://github.com/google-gemini/demolab`) — Official Google Gemini `deep-research` (parallel multi-agent research) and `gemini-frontend-design` skills.
+For live database, workspace, and browser tooling integrations alongside these 47 custom skills:
+- **[Gemini DemoLab](https://github.com/google-gemini/demolab)** (`agy plugin install https://github.com/google-gemini/demolab`) — Official Google Gemini `deep-research` (parallel multi-agent research), `gemini-frontend-design`, and `nano-banana-parallax` (scroll-driven 4K 2.5D parallax storytelling sites).
 - **Chemistry** (`antigravity-plugins-official/plugin/chemistry`) — RDKit, ChEMBL, PubChem, QSAR, docking & co-folding.
 - **Scientific Literature** (`antigravity-plugins-official/plugin/scientific-literature`) — arXiv, bioRxiv, Europe PMC, OpenAlex, PubMed, ClinicalTrials & openFDA.
 - **Science Overview** (`antigravity-plugins-official/plugin/science-overview`) — Overview of Antigravity's official science plugins.

@@ -1,6 +1,6 @@
 # AI Research & Software Engineering — Plugin Rules
 
-This plugin equips Antigravity with 44 modular skills and 5 specialized subagents spanning scientific research, domain & methodological AI (Finance, LLMs/NLP, Chemistry, Causal Inference, RL, Uncertainty/BO, Learned Algorithms), systematic surveys, LaTeX tables/TikZ, paper reading/writing/publication/artifact release/presentations/proposals, GPU training/serving & C++/Rust/Triton kernels, data engineering, formal math proofs, PaperOrchestra orchestration, algorithms & data structures, Docker, software engineering, and GitHub CI/CD.
+This plugin equips Antigravity with 47 modular skills and 5 specialized subagents spanning scientific research, domain & methodological AI (Finance, LLMs/NLP, Multimodal/Vision/Generative AI, Synthetic Data & Post-Training, Chemistry, Causal Inference, RL, Uncertainty/BO, Learned Algorithms), experiment tracking & scaling laws, systematic surveys, LaTeX tables/TikZ, paper reading/writing/publication/artifact release/presentations/proposals, GPU training/serving & C++/Rust/Triton kernels, data engineering, formal math proofs, PaperOrchestra orchestration, algorithms & data structures, Docker, software engineering, and GitHub CI/CD.
 
 ## Universal Integrity & Engineering Guardrails
 
@@ -23,17 +23,20 @@ This plugin equips Antigravity with 44 modular skills and 5 specialized subagent
 - `research-presentations-and-posters` — Spotlight/oral talk decks, scannable posters & GitHub Pages project websites
 - `grant-and-research-proposals` — Persuasive Specific Aims, milestone roadmaps, risk mitigation & compute budgets
 
-### Domain & Advanced AI Research (7)
+### Domain & Advanced AI Research (8)
 - `quant-finance-ml` — Purged/embargoed walk-forward CV, point-in-time & cutoff guards, IC/Rank IC & Net Sharpe/PSR (`backtest_and_leakage_audit.py`)
 - `llm-and-nlp-research` — SFT/DPO/GRPO, LoRA/QLoRA, RAG, prompt variance, debiased LLM-as-a-Judge & unbiased `pass@k` (`nlp_llm_eval_metrics.py`)
+- `multimodal-vision-and-generative-ai` — VLM blind-ablation hallucination audits, CFG/NFE Pareto frontiers & token-budget parity (`multimodal_eval_audit.py`)
 - `ai-for-chemistry` — SMILES/RDKit hygiene, Murcko scaffold/cluster splits, $E(3)$/$SE(3)$ symmetries & PMO metrics (`chem_dataset_audit.py`)
-- `learned-algorithms-and-combinatorial-ai` — Algorithms with predictions (consistency/robustness), learned data structures & neural/LLM combinatorial optimization
+- `learned-algorithms-and-combinatorial-ai` — Algorithms with predictions (consistency/robustness), learned data structures & neural/LLM CO (`consistency_robustness_eval.py`)
 - `causal-inference-and-econometrics` — Causal DAGs, DiD/2SLS/RDD/DML, covariate balance SMD & Newey–West HAC SEs (`causal_diagnostics.py`)
 - `reinforcement-learning-and-decision-making` — PPO/GRPO/SAC/Offline RL, reward-hacking audits & rliable IQM evaluation (`rliable_eval.py`)
 - `bayesian-uncertainty-and-active-learning` — Calibration (ECE/Brier/NLL), Split Conformal Prediction & Bayesian Optimization (`calibration_and_conformal.py`)
 
-### ML Infrastructure, Data, Serving, Evals & Demos (5)
+### ML Infrastructure, Data, Serving, Evals & Demos (7)
 - `distributed-training-and-gpu-ops` — DDP/FSDP/ZeRO, bf16/fp8, activation checkpointing, DataLoader tuning, Slurm & VRAM budgeting (`estimate_gpu_vram.py`)
+- `experiment-tracking-and-hyperparameter-sweeps` — Reproducible run registries, HPO trial-budget parity, seed completeness & scaling-law fits (`audit_sweep_and_scaling.py`)
+- `synthetic-data-and-posttraining-curation` — SFT/DPO/RLVR dataset deduplication, eval decontamination & preference length-bias audits (`audit_synthetic_dataset.py`)
 - `data-engineering-and-eda` — Parquet/DuckDB/Polars pipelines, corpus dedup & tabular/JSONL schema/leakage profiling (`audit_tabular_or_jsonl.py`)
 - `model-serving-and-inference-optimization` — vLLM/SGLang/ONNX, KV-cache sizing, quantization & TTFT/TPOT/p99 latency SLAs (`benchmark_inference_latency.py`)
 - `prompt-and-agent-eval-engineering` — Golden datasets, trajectory graders & paired McNemar eval regression gates (`compare_eval_runs.py`)
@@ -43,12 +46,12 @@ This plugin equips Antigravity with 44 modular skills and 5 specialized subagent
 - `algorithms-and-data-structures` — Paradigm selection, invariant/exchange proofs, differential fuzzing & Big-O fitting (`benchmark_and_complexity.py`)
 - `systems-cpp-rust-triton-kernels` — Low-latency C++20/Rust data layouts, PyBind11/PyO3 & Triton/CUDA GPU roofline kernels (`roofline_analyzer.py`)
 - `system-design-and-architecture` — Capacity sizing, modular boundaries, distributed reliability & ADR/RFC design docs
-- `api-and-database-engineering` — REST/gRPC contracts, composite SQL indexing, `EXPLAIN ANALYZE`, $N+1$ fixes & zero-downtime migrations
+- `api-and-database-engineering` — REST/gRPC contracts, composite SQL indexing, `EXPLAIN ANALYZE`, $N+1$ fixes & zero-downtime migrations (`audit_sql_and_openapi.py`)
 - `performance-and-concurrency` — Measure-first profiling (`profile_hotspot.py`), async/thread/process concurrency & backpressure
 - `security-and-production-ops` — OWASP/injection/SSRF static scanning (`security_static_scan.py`) & production observability
 - `containers-docker-and-packaging` — Multi-stage CUDA/Python Dockerfiles, non-root hardening, `uv`/`pyproject.toml` & Dockerfile linting (`lint_dockerfile.py`)
 - `python-ml-engineering` — Typed configs, tensor shape contracts, seeding, leakage guards & AST ML audit (`ml_code_check.py`)
-- `testing-and-verification` — Offline API mock tests & 4-check ML sanity suite (shapes, gradients, batch independence, single-batch overfit)
+- `testing-and-verification` — Offline API mock tests & 4-check ML sanity suite (`ml_sanity_checks.py`: shapes, gradients, batch independence, single-batch overfit)
 - `systematic-debugging` — Root-cause debugging for Python, concurrency, LLM parsers & ML training pathologies
 - `git-and-code-review` — Conventional commits, severity-ranked reviews & pre-commit secret/binary gate (`pre_commit_hygiene.py`)
 - `github-repo-and-collaboration` — GitHub repo setup, `.github/` PR/issue forms, Dependabot, CODEOWNERS, branch protection & `gh` workflows (`init_github_repo.py`)
