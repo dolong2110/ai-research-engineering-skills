@@ -1,0 +1,80 @@
+# Canonical Master Career Profile (Single Source of Truth)
+# Tag every bullet, project, and publication with relevant tracks:
+#   swe, ml, research, quant, systems, data, academic
+basics:
+  name: "YOUR_FULL_NAME"
+  label: "AI Research & Software Engineer"
+  email: "email@example.com"
+  location: "City, Country"
+  website: "https://example.com"
+  github: "https://github.com/username"
+  linkedin: "https://linkedin.com/in/username"
+  scholar: "https://scholar.google.com"
+  research_interests: "Machine Learning, LLMs, Quantitative Finance, Learning-Augmented Algorithms, ML Systems"
+
+education:
+  - institution: "University Name"
+    location: "City, Country"
+    degree: "M.S. in Computer Science"
+    dates: "Sep 2024 -- Jun 2026"
+    gpa: "3.95/4.00"
+    advisor: "Prof. Advisor Name"
+    coursework: "Machine Learning, Distributed Systems, Algorithms, Stochastic Processes"
+
+experience:
+  - id: "exp_intern_2025"
+    title: "ML Systems Engineer Intern"
+    organization: "Company Name"
+    location: "City, Country"
+    dates: "May 2025 -- Aug 2025"
+    tags: ["ml", "swe", "systems", "research"]
+    bullets:
+      - text: "Reduced p99 LLM serving latency by 38% (142 ms -> 88 ms) on 8x H100 GPUs by implementing FP8 KV-cache quantization in vLLM."
+        tags: ["ml", "swe", "systems"]
+        impact: 5
+      - text: "Built a deterministic PyTorch FSDP evaluation pipeline across 12 benchmarks, cutting regression triage time from 4 hours to 18 minutes."
+        tags: ["ml", "swe", "research"]
+        impact: 4
+      - text: "Authored an internal technical RFC adopted by 3 teams to standardize latency SLO benchmarking and CI self-tests."
+        tags: ["swe", "systems"]
+        impact: 3
+
+publications:
+  - id: "pub_2026_neurips"
+    title: "Robust Learning-Augmented Algorithms Under Distribution Shift"
+    authors: ["YOUR_FULL_NAME*", "Co-Author A*", "Senior Author"]
+    venue: "NeurIPS"
+    year: 2026
+    arxiv: "https://arxiv.org/abs/2601.00001"
+    code: "https://github.com/username/paper-repo"
+    tags: ["research", "ml", "quant", "academic"]
+    impact: 5
+
+projects:
+  - id: "proj_lob_cpp"
+    name: "Low-Latency Limit Order Book & Backtester"
+    stack: ["C++20", "Python", "PyBind11", "DuckDB"]
+    url: "https://github.com/username/lob-engine"
+    tags: ["quant", "swe", "systems"]
+    impact: 5
+    bullets:
+      - text: "Engineered a cache-aligned C++20 matching engine processing 1.8M messages/sec at 620 ns p99 latency with zero heap allocations on the hot path."
+        tags: ["quant", "swe", "systems"]
+        impact: 5
+      - text: "Implemented purged walk-forward validation with transaction-cost and PSR diagnostics to eliminate look-ahead bias in alpha studies."
+        tags: ["quant", "ml", "research"]
+        impact: 4
+
+skills:
+  Languages: ["Python", "C++20", "Rust", "SQL", "Bash"]
+  "ML & Research": ["PyTorch", "JAX", "vLLM", "Triton", "HuggingFace", "RDKit", "NumPy/SciPy"]
+  "Systems & Data": ["Docker", "Linux", "PostgreSQL", "DuckDB", "GitHub Actions", "Slurm"]
+
+awards:
+  - title: "Graduate Research Fellowship"
+    year: "2025"
+    tags: ["academic", "research"]
+
+service:
+  - role: "Reviewer: NeurIPS (2025, 2026), ICLR (2026)"
+    tags: ["academic", "research"]

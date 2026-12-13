@@ -1,10 +1,10 @@
 {
   "name": "ai-research-engineering-skills",
   "displayName": "AI Research & Engineering Skills",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "author": "dolong2110",
   "repository": "https://github.com/dolong2110/ai-research-engineering-skills",
-  "description": "50 Antigravity skills and 5 specialized subagents covering ML/DL/LLM research (Quantitative Finance, LLMs/NLP, Multimodal/Vision/Generative AI, Synthetic Data/Post-Training, AI for Chemistry, Causal Inference, RL, Uncertainty/BO, Learned Algorithms), Experiment Tracking & Scaling Laws, PaperOrchestra automation, systematic reviews, LaTeX tables/TikZ, paper writing/publication/artifact release/talks/grants, ATS resumes/LaTeX academic CVs/cover letters, GPU/Triton/C++/Rust, Docker & GitHub CI/CD.",
+  "description": "51 Antigravity skills and 5 specialized subagents covering ML/DL/LLM research (Quantitative Finance, LLMs/NLP, Multimodal/Vision/Generative AI, Synthetic Data/Post-Training, AI for Chemistry, Causal Inference, RL, Uncertainty/BO, Learned Algorithms), Experiment Tracking & Scaling Laws, PaperOrchestra automation, systematic reviews, LaTeX tables/TikZ, paper writing/publication/artifact release/talks/grants, master career profiles/ATS resumes/LaTeX academic CVs/cover letters, GPU/Triton/C++/Rust, Docker & GitHub CI/CD.",
   "suggestedPrompts": [
     "Design a falsifiable research protocol and ablation study for my ML paper",
     "Audit my LaTeX manuscript for prose quality, citations, and double-blind compliance",
