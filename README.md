@@ -1,6 +1,6 @@
 # AI Research & Engineering Skills (Antigravity Plugin)
 
-A complete, batteries-included **Google Antigravity** plugin bundling **51 modular skills**, **5 specialized subagents**, **42 runnable Python audit/benchmark/scaffolding CLIs**, and always-on scientific & software engineering rules.
+A complete, batteries-included **Google Antigravity** plugin bundling **54 modular skills**, **5 specialized subagents**, **45 runnable Python audit/benchmark/scaffolding CLIs**, a **4-tier plugin evaluation harness**, and always-on scientific & software engineering rules.
 
 Built for interdisciplinary AI/ML/DL/LLM research across **Quantitative Finance**, **LLMs & NLP**, **Multimodal/Vision & Generative AI**, **Synthetic Data & Post-Training**, **AI for Chemistry**, **Algorithms & Data Structures**, **ML Systems & Serving**, **Software Engineering & GitHub CI/CD**, and automated paper drafting with **[PaperOrchestra](https://github.com/google-research/paper-orchestra)**.
 
@@ -9,7 +9,7 @@ Built for interdisciplinary AI/ML/DL/LLM research across **Quantitative Finance*
 ## Quick Install (Share with Friends)
 
 ### Option 1: Install Globally as an Antigravity Plugin (Recommended)
-Makes all 51 skills, 5 subagents, and rules available automatically across **every** workspace:
+Makes all 54 skills, 5 subagents, and rules available automatically across **every** workspace:
 
 ```bash
 git clone https://github.com/dolong2110/ai-research-engineering-skills.git \
@@ -30,19 +30,22 @@ cp /tmp/ai-skills/rules/AGENTS.md ./AGENTS.md
 
 ---
 
-## Included Skills (51)
+## Included Skills (54)
 
-### 1. Core Research, Theory, Writing, Presentations & Publication (11)
+### 1. Core Research, Theory, Writing, Presentations & Publication (14)
 | Skill | Purpose | Included Helper CLI / Assets |
 | :--- | :--- | :--- |
+| `research-framing-and-problem-selection` | Hamming/Heilmeier taste gates, paper archetypes, steelman pre-mortems, pre-registration & negative-result pivots | `score_research_proposal.py` + `preregistration_and_kill_gates_template.md` (scores falsifiability, split lock, steelman baselines & red flags) |
 | `scientific-research` | Falsifiable hypotheses, Heilmeier/MVE gates, fair baselines, 4-axis ablations & multi-seed stats | `analyze_experiment_stats.py` (mean ± std, 95% bootstrap CI, paired $t$-test $p$-values, Cohen's $d$, Markdown + LaTeX `booktabs`) |
 | `systematic-literature-review-and-surveys` | PRISMA multi-DB screening, taxonomy matrices & BibTeX cleanup | `dedup_and_normalize_bib.py` (deduplicates arXiv vs. published venues, protects acronyms & exports Markdown survey tables) |
 | `paper-reading-and-reproduction` | 3-pass paper deconstruction, appendix hyperparameter mining & Table 1 baseline reproduction | `reproduction_matrix_template.md` |
 | `math-proofs-and-theoretical-analysis` | Formal proofs, explicit assumption audits, complexity/convergence/equivariance bounds | `verify_math_numerically.py` (central-difference gradient checker & randomized inequality counterexample hunter) |
-| `writing-papers` | Top-conference section blueprints, math notation, captions, LaTeX typography & anti-AI-slop rules | `manuscript_prose_lint.py` (flags buzzwords, unquantified claims, unreferenced `\label`s, vertical rules, math operator bugs) |
+| `writing-papers` | Figure-first storyboarding, Gopen–Swan sentence craft, Lipton scholarship rigor, top-conference section blueprints, captions & LaTeX micro-typography | `manuscript_prose_lint.py` + `storyboarding_and_revision_checklist.md` (flags AI-slop, throat-clearing, placeholders, undefined acronyms, abstract rules, negative `\vspace`, vertical rules & math operator bugs) |
+| `claims-to-evidence-and-manuscript-audit` | Claims-to-Evidence Matrices, 5-tier evidence calibration, prose-vs-table/JSON numeric drift auditing & table-bolding verification | `audit_claims_and_numbers.py` + `claims_evidence_matrix_template.md` (cross-checks manuscript numbers against JSON/CSV/MD/TEX ground truth & checks `\textbf{}` extrema) |
 | `research-paper-writer` | Formal IEEE (`IEEEtran`) and ACM (`acmart`) survey & experimental paper drafting workflow | `ieee_formatting_specs.md`, `acm_formatting_specs.md`, `writing_style_guide.md` |
 | `latex-tables-algorithms-and-tikz` | `booktabs` benchmark tables, `algorithm2e` pseudocode & vector TikZ/PGFPlots diagrams | `csv_to_latex_table.py` (CSV -> `booktabs` LaTeX with auto-bold best & underlined runner-up) |
-| `academic-publication` | Double-blind compliance, NeurIPS/ICLR/ACL checklists, clean arXiv packaging & OpenReview rebuttals | `package_arxiv_and_audit.py` (double-blind + PDF metadata audit & comment-stripped `arxiv_submission.tar.gz` packager) |
+| `peer-review-and-rebuttal-strategy` | Standalone venue-calibrated peer reviews, 3-persona pre-submission red-team mock reviews & OpenReview rebuttal sprint execution | `audit_rebuttal_and_review.py` + `rebuttal_triage_matrix_template.md` (checks char budgets, zero dropped reviewer IDs, defensive tone & review rubric completeness) |
+| `academic-publication` | Double-blind compliance, NeurIPS/ICLR/ACL checklists, clean arXiv packaging & camera-ready prep | `package_arxiv_and_audit.py` (double-blind + PDF metadata audit & comment-stripped `arxiv_submission.tar.gz` packager) |
 | `paper-code-and-artifact-release` | Camera-ready code release, `CITATION.cff`, `reproduce.sh` & model/dataset cards | `init_artifact_release.py` (scaffolds & audits artifact reproducibility readiness) |
 | `research-presentations-and-posters` | 5-min spotlight / 15-min oral talks (Beamer/Slides), A0 posters & GitHub Pages project sites | `talk_and_poster_blueprint.md` |
 | `grant-and-research-proposals` | Specific Aims, modular research pitches, risk/mitigation tables & compute budgets | `research_proposal_template.md` |
@@ -120,7 +123,7 @@ Designed to pair with [`google-research/paper-orchestra`](https://github.com/goo
 
 ## Recommended Companion Plugins from the Antigravity Marketplace
 
-For live database, workspace, and browser tooling integrations alongside these 51 custom skills:
+For live database, workspace, and browser tooling integrations alongside these 54 custom skills:
 - **[Gemini DemoLab](https://github.com/google-gemini/demolab)** (`agy plugin install https://github.com/google-gemini/demolab`) — Official Google Gemini `deep-research` (parallel multi-agent research), `gemini-frontend-design`, and `nano-banana-parallax` (scroll-driven 4K 2.5D parallax storytelling sites).
 - **Chemistry** (`antigravity-plugins-official/plugin/chemistry`) — RDKit, ChEMBL, PubChem, QSAR, docking & co-folding.
 - **Scientific Literature** (`antigravity-plugins-official/plugin/scientific-literature`) — arXiv, bioRxiv, Europe PMC, OpenAlex, PubMed, ClinicalTrials & openFDA.
@@ -132,13 +135,30 @@ For live database, workspace, and browser tooling integrations alongside these 5
 
 ---
 
-## Local Verification (CI Suite)
+## Local Verification & 4-Tier Skill Evaluation Suite
 
-Run all plugin manifest, skill YAML, security, workflow lint, and self-test checks locally in seconds:
+Run all plugin manifest, skill contract, golden fixture, trigger/routing collision, behavioral rubric, security, workflow lint, and CLI self-test checks locally in seconds:
 
 ```bash
 ./scripts/run_ci.sh
 ```
+
+Or run the standalone **4-Tier Skill Eval Harness** directly (`evals/`):
+
+```bash
+# Run all 4 offline deterministic tiers (contracts, fixtures, trigger routing, behavioral rubrics)
+python3 scripts/run_evals.py --tier all
+
+# Inspect per-tier diagnostics or save a JSON report for paired McNemar comparison
+python3 scripts/run_evals.py --tier triggers --json-out /tmp/eval_report.json
+```
+
+| Eval Tier | Script | What It Enforces Across All 54 Skills |
+| :--- | :--- | :--- |
+| **Tier 1: Structural & Doc-Sync Contracts** | `evals/eval_contracts.py` | Valid YAML frontmatter & `plugin.json`, progressive-disclosure line budget, zero dead links, 100% skill sync in `README.md` + `rules/AGENTS.md`, zero orphaned scripts, 100% Python compile + `--help` pass, zero leaked secrets/local paths. |
+| **Tier 2: Golden Precision & Recall Fixtures** | `evals/eval_fixtures.py` | Runs 100% of helper CLI `--self-test` suites plus positive/negative fixtures (proving tools catch real bugs AND emit zero false alarms on clean inputs) covering all 45 scripts. |
+| **Tier 3: Skill Trigger & Collision Routing** | `evals/eval_triggers.py` | Evaluates 108+ realistic prompts + hard-negative sibling pairs (`evals/datasets/trigger_benchmark.jsonl`) across all 54 skills for Top-1/Top-3 routing recall, hard-negative rejection, and description collision auditing. |
+| **Tier 4: Behavioral Rubric & Paired A/B Gate** | `evals/eval_rubrics.py` | Verifies 20+ binary-checklist golden tasks (`evals/datasets/behavioral_rubrics.jsonl`) separating strong reference outputs from flawed baselines with deterministic graders + paired `compare_eval_runs.py` McNemar harness support. |
 
 ---
 

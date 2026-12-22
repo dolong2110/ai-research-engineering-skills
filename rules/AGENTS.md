@@ -1,6 +1,6 @@
 # AI Research & Software Engineering — Plugin Rules
 
-This plugin equips Antigravity with 51 modular skills and 5 specialized subagents spanning scientific research, domain & methodological AI (Finance, LLMs/NLP, Multimodal/Vision/Generative AI, Synthetic Data & Post-Training, Chemistry, Causal Inference, RL, Uncertainty/BO, Learned Algorithms), experiment tracking & scaling laws, systematic surveys, LaTeX tables/TikZ, paper reading/writing/publication/artifact release/presentations/proposals, master career profiles/ATS resumes/academic LaTeX CVs/cover letters, GPU training/serving & C++/Rust/Triton kernels, data engineering, formal math proofs, PaperOrchestra orchestration, algorithms & data structures, Docker, software engineering, and GitHub CI/CD.
+This plugin equips Antigravity with 54 modular skills and 5 specialized subagents spanning research framing & pre-registration, scientific research, domain & methodological AI (Finance, LLMs/NLP, Multimodal/Vision/Generative AI, Synthetic Data & Post-Training, Chemistry, Causal Inference, RL, Uncertainty/BO, Learned Algorithms), experiment tracking & scaling laws, systematic surveys, LaTeX tables/TikZ, paper reading/writing/claims-to-evidence auditing/peer review & rebuttal/publication/artifact release/presentations/proposals, master career profiles/ATS resumes/academic LaTeX CVs/cover letters, GPU training/serving & C++/Rust/Triton kernels, data engineering, formal math proofs, PaperOrchestra orchestration, algorithms & data structures, Docker, software engineering, and GitHub CI/CD.
 
 ## Universal Integrity & Engineering Guardrails
 
@@ -8,17 +8,31 @@ This plugin equips Antigravity with 51 modular skills and 5 specialized subagent
 2. **Credential & Secret Safety**: Never print, log, or commit API keys, tokens, or `.env` secrets. Refer to credentials by environment variable name only.
 3. **Verify Before Declaring Done**: Run the matching validation CLI (stats, prose/citation/LaTeX linter, differential oracle fuzzer, math/eval/VRAM/Dockerfile/workflow/security/git hygiene check) after substantive changes.
 
+## Mandatory Scientific Paper Standards
+
+Whenever drafting, restructuring, auditing, or submitting any scientific paper or manuscript, enforce this 4-step workflow across every workspace:
+
+1. **Always Load the Paper Skill Stack**: Explicitly read and apply `writing-papers`, `claims-to-evidence-and-manuscript-audit`, `peer-review-and-rebuttal-strategy`, and `academic-publication` (plus `latex-tables-algorithms-and-tikz` and `literature-and-citations`) from this plugin's `skills/<name>/SKILL.md`—even when truncated from the default skill list due to context budget.
+2. **Dual Independent Pre-Submission Audit**: Before declaring any manuscript ready, run two independent review passes (via parallel subagents when available):
+   - *First-Time-Reader Clarity Audit* (`egm-comprehension` / `egm-style`): verify zero-assumed-context flow, define every acronym/symbol/variant on first use, strip internal code/run idioms, reference every numbered equation/figure/table in prose, separate matched-budget main comparisons from follow-up/adaptive variants, and break up dense parentheticals or mega-sentences.
+   - *Senior Conference Reviewer & Forensic Evidence Audit* (`conference-reviewer` + raw logs): verify every number, delta, statistical test (uniform test family per table column), sample size $n$, theorem/proposition domain assumption (calibrated strata vs. OOD test slices), and table bolding directly against frozen JSON/CSVs, plus 100% BibTeX parity (zero missing, unused, or hallucinated keys).
+3. **Rendered PDF & Figure Visual QA**: Compile (`tectonic` or `pdflatex` + `bibtex`), require **0 Overfull `\hbox`** and exact venue page limits with zero `.sty` spacing overrides or negative `\vspace` hacks (trim trailing widow/orphan lines cleanly instead), and render key PDF pages and figures to PNGs for visual inspection (catching overlapping labels/insets, clipped legends, cramped appendix tables, or page spillover).
+4. **Dual-Deliverable Parity & Follow-Up Tracking**: Synchronize double-blind submission PDFs (anonymous authors, line numbers, venue checklist, 0 identity leaks) and arXiv preprint PDFs + `.tar.gz` (exact user-requested authorship/affiliation/email, standalone `.bbl`, no line numbers/checklist, stripped comments) deterministically from one canonical `.tex` source; track deferred follow-up directions in `docs/FOLLOWUP_PAPERS.md`.
+
 ## Skill Routing Guide
 
-### Core Research, Writing, Presentations & Publication (11)
+### Core Research, Writing, Presentations & Publication (14)
+- `research-framing-and-problem-selection` — Hamming/Heilmeier taste gates, paper archetypes, steelmanning pre-mortems, pre-registration & negative-result pivots (`score_research_proposal.py`)
 - `scientific-research` — Falsifiable hypotheses, MVE gates, fair baselines, ablations & multi-seed stats (`analyze_experiment_stats.py`)
 - `systematic-literature-review-and-surveys` — PRISMA screening, taxonomy matrices & BibTeX dedup/normalization (`dedup_and_normalize_bib.py`)
 - `paper-reading-and-reproduction` — 3-pass paper deconstruction, equation-to-code traceability & baseline Table 1 reproduction
 - `math-proofs-and-theoretical-analysis` — Formal proofs, assumption audits & numerical gradient/inequality stress tests (`verify_math_numerically.py`)
-- `writing-papers` — Top-conference section blueprints, math notation, LaTeX micro-typography & AI-slop linting (`manuscript_prose_lint.py`)
+- `writing-papers` — Figure-first storyboarding, Gopen–Swan prose craft, Lipton rigor, top-conference section blueprints, LaTeX micro-typography & prose linting (`manuscript_prose_lint.py`)
+- `claims-to-evidence-and-manuscript-audit` — Claims-to-Evidence Matrices, prose-vs-table/JSON numeric drift checks, LaTeX table-bolding verification & overclaim auditing (`audit_claims_and_numbers.py`)
 - `research-paper-writer` — Formal IEEE (`IEEEtran`) and ACM (`acmart`) survey & experimental paper drafting workflow and formatting specs
 - `latex-tables-algorithms-and-tikz` — Publication `booktabs` tables, `algorithm2e` pseudocode & vector TikZ/PGFPlots (`csv_to_latex_table.py`)
-- `academic-publication` — Double-blind compliance, NeurIPS/ICLR/ACL checklists, clean arXiv `.tar.gz` packaging & OpenReview rebuttals (`package_arxiv_and_audit.py`)
+- `peer-review-and-rebuttal-strategy` — Standalone venue-calibrated peer reviews, 3-persona red-team mock reviews, rebuttal triage & OpenReview char/tone/coverage audits (`audit_rebuttal_and_review.py`)
+- `academic-publication` — Double-blind compliance, NeurIPS/ICLR/ACL checklists, clean arXiv `.tar.gz` packaging & camera-ready prep (`package_arxiv_and_audit.py`)
 - `paper-code-and-artifact-release` — Camera-ready code releases, `CITATION.cff`, `reproduce.sh` & `MODEL_CARD.md` (`init_artifact_release.py`)
 - `research-presentations-and-posters` — Spotlight/oral talk decks, scannable posters & GitHub Pages project websites
 - `grant-and-research-proposals` — Persuasive Specific Aims, milestone roadmaps, risk mitigation & compute budgets

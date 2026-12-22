@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   validate:
-    name: Validate Plugin, Skills & Scripts
+    name: Validate Plugin, Skills & 4-Tier Eval Suite
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -30,33 +30,7 @@ jobs:
       - name: Install PyYAML
         run: python -m pip install --upgrade pip pyyaml
 
-      - name: Validate plugin.json, skills, and subagents
-        run: |
-          python - <<'PY'
-          import json, pathlib, yaml
-          root = pathlib.Path(".")
-          manifest = json.loads((root / "plugin.json").read_text(encoding="utf-8"))
-          allowed = {"name", "displayName", "version", "description", "logo", "suggestedPrompts", "author", "homepage", "repository", "disabled"}
-          unknown = set(manifest.keys()) - allowed
-          assert not unknown, f"Unknown plugin.json fields: {unknown}"
-
-          skills = sorted((root / "skills").glob("*/SKILL.md"))
-          assert skills, "No skills found"
-          for s in skills:
-              parts = s.read_text(encoding="utf-8").split("---", 2)
-              assert len(parts) >= 3, f"Missing YAML frontmatter: {s}"
-              meta = yaml.safe_load(parts[1])
-              assert meta["name"] == s.parent.name, f"Name mismatch in {s}"
-              assert len(meta["description"]) > 20, f"Short description in {s}"
-
-          agents = sorted((root / "agents").glob("*.md"))
-          for a in agents:
-              parts = a.read_text(encoding="utf-8").split("---", 2)
-              meta = yaml.safe_load(parts[1])
-              assert meta["name"] == a.stem, f"Agent name mismatch: {a}"
-              assert meta["subagent"] is True and meta["mainAgent"] is False
-          print(f"Validated {len(skills)} skills and {len(agents)} subagents.")
-          PY
-
-      - name: Static code, security, workflow lint & self-tests
+      - name: Run full local CI and 4-tier skill eval suite
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
         run: ./scripts/run_ci.sh

@@ -3,9 +3,11 @@ name: scientific-research
 description: >-
   Conduct rigorous scientific and AI/ML research: problem scoping, literature gap
   taxonomy, falsifiable hypothesis formulation, minimal viable experiments (MVEs),
-  fair baseline & ablation study design, multi-seed statistical significance testing,
-  error analysis, and reproducibility protocols. Use this skill whenever planning,
-  executing, or analyzing research investigations and experiments.
+  fair resource-matched baselines, 4-axis ablations (leave-one-out, parameter-matched
+  mechanism swap, sensitivity, overhead), multi-seed statistical significance testing
+  (bootstrap CIs, paired t-test, Wilcoxon p-values, Cohen's d), error analysis, and
+  reproducibility protocols. Use this skill whenever planning, executing, or
+  analyzing research experiments and statistical results.
 ---
 
 # Scientific Research Methodology
